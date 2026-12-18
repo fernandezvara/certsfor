@@ -7,7 +7,6 @@ ENV HOME=/home/nonroot
 COPY cfd /usr/local/bin/cfd
 
 # cfd variables
-ENV CFD_CONFIG=${HOME}/.cfd/config.yaml
 ENV CFD_DB_TYPE=""
 ENV CFD_DB_CONNECTION=""
 ENV CFD_API_ENABLED=""
