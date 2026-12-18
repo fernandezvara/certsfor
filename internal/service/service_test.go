@@ -2,8 +2,8 @@ package service_test
 
 import (
 	"context"
-	"io/ioutil"
 	"net/http"
+	"os"
 	"testing"
 	"time"
 
@@ -77,7 +77,7 @@ func TestAPIWithService(t *testing.T) {
 	)
 
 	// create temporal directory for the database
-	databaseDir, err = ioutil.TempDir("", "cfd")
+	databaseDir, err = os.MkdirTemp("", "cfd")
 	assert.Nil(t, err)
 
 	sto, err = store.Open(context.Background(), "badger", databaseDir)

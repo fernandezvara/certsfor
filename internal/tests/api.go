@@ -2,7 +2,6 @@ package tests
 
 import (
 	"context"
-	"io/ioutil"
 	"net"
 	"os"
 	"testing"
@@ -35,7 +34,7 @@ func (ta *TestAPI) StartAPI(t *testing.T, apiIPPort string, cert, key, caCert st
 	)
 
 	// create temporal directory for the database
-	ta.databaseDir, err = ioutil.TempDir("", "cfd")
+	ta.databaseDir, err = os.MkdirTemp("", "cfd")
 	assert.Nil(t, err)
 
 	sto, err = store.Open(context.Background(), "badger", ta.databaseDir)

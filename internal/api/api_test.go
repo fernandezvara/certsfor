@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"testing"
 	"time"
@@ -313,7 +313,7 @@ func uri(path string) string {
 func getFromBody(res *http.Response, obj interface{}) error {
 
 	defer res.Body.Close()
-	objectByte, err := ioutil.ReadAll(res.Body)
+	objectByte, err := io.ReadAll(res.Body)
 	if err != nil {
 		return err
 	}

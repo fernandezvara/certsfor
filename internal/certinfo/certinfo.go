@@ -6,7 +6,6 @@ import (
 	"encoding/pem"
 	"errors"
 	"fmt"
-	"io/ioutil"
 	"net"
 	"net/url"
 	"os"
@@ -84,7 +83,7 @@ func NewFromFile(filename string) (certinfo CertInfo, err error) {
 
 	var certBytes []byte
 
-	certBytes, err = ioutil.ReadFile(filename)
+	certBytes, err = os.ReadFile(filename)
 	if err != nil {
 		return
 	}

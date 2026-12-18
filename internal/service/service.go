@@ -11,8 +11,8 @@ import (
 	"github.com/fernandezvara/certsfor/internal/manager"
 	"github.com/fernandezvara/certsfor/pkg/client"
 	"github.com/fernandezvara/rest"
+	"github.com/go-viper/mapstructure/v2"
 	"github.com/google/uuid"
-	"github.com/mitchellh/mapstructure"
 )
 
 // Service is the struct used for every request

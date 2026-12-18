@@ -24,7 +24,7 @@ package cmd
 
 import (
 	"fmt"
-	"io/ioutil"
+	"os"
 
 	"github.com/spf13/cobra"
 	"gopkg.in/yaml.v2"
@@ -67,7 +67,7 @@ func templateFunc(cmd *cobra.Command, args []string) {
 		er(err)
 	}
 
-	er(ioutil.WriteFile(global.filename, bytesFile, 0640))
+	er(os.WriteFile(global.filename, bytesFile, 0640))
 
 	echo(fmt.Sprintf("\n\nTemplate Created. '%s'\n", global.filename))
 

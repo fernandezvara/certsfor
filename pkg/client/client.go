@@ -5,10 +5,10 @@ import (
 	"crypto/x509"
 	"errors"
 	"fmt"
-	"io/ioutil"
 	"net"
 	"net/http"
 	"net/url"
+	"os"
 	"time"
 
 	"github.com/dghubble/sling"
@@ -69,7 +69,7 @@ func NewWithConnectionTimeouts(baseURL, caCertPath, certPath, keyPath string, us
 		}
 
 		if len(caCertPath) > 0 {
-			caCertBytes, err = ioutil.ReadFile(caCertPath)
+			caCertBytes, err = os.ReadFile(caCertPath)
 			if err != nil {
 				return &Client{}, err
 			}

@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"io/ioutil"
 	"os"
 	"regexp"
 
@@ -202,7 +201,7 @@ func fileBytes(filename string) ([]byte, error) {
 		return []byte{}, nil
 	}
 
-	return ioutil.ReadFile(filename)
+	return os.ReadFile(filename)
 
 }
 

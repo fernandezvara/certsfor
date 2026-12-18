@@ -27,7 +27,6 @@ import (
 	"crypto/x509"
 	"encoding/pem"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"strconv"
 
@@ -176,7 +175,7 @@ func saveOrShowFile(file string, contents []byte, perm os.FileMode) {
 	case "":
 		// do nothing
 	default:
-		er(ioutil.WriteFile(file, contents, perm))
+		er(os.WriteFile(file, contents, perm))
 	}
 
 }

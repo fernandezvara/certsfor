@@ -25,7 +25,7 @@ package cmd
 import (
 	"context"
 	"fmt"
-	"io/ioutil"
+	"os"
 
 	"github.com/fernandezvara/certsfor/internal/service"
 	"github.com/fernandezvara/certsfor/pkg/client"
@@ -71,7 +71,7 @@ func createCaFunc(cmd *cobra.Command, args []string) {
 	// fill from YAML
 	// TODO: fill from CSR
 	if global.filename != "" {
-		bytesInput, err = ioutil.ReadFile(global.filename)
+		bytesInput, err = os.ReadFile(global.filename)
 		er(err)
 
 		err = yaml.Unmarshal(bytesInput, &request)
