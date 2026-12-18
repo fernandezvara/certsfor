@@ -12,6 +12,9 @@ Use this database if using a local development machine for simplicity (you don't
 
 >The service needs to be stopped to ensure back up and restore, `badger` *locks data files* making the process to (normally) fail.
 
+>[!WARNING]
+>Since v0.3.0 `cfd` uses badger v4, whose on-disk format is **not compatible** with the databases created by earlier versions (badger v1). An existing database directory can not be opened by the new version: use a new directory and re-create the CAs and certificates, or keep using v0.2.x for the old data.
+
 #### Configuration
 
 All configuration resides on the `config.yaml` file (or whatever other name you selected).

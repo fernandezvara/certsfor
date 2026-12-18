@@ -5,9 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"runtime"
 
-	"github.com/dgraph-io/badger"
+	"github.com/dgraph-io/badger/v4"
 	"github.com/fernandezvara/certsfor/db/store"
 	"github.com/fernandezvara/rest"
 )
@@ -37,10 +36,6 @@ func (f Driver) Open(ctx context.Context, connection string) (store.Store, error
 	}
 
 	opts = badger.DefaultOptions(connection).WithSyncWrites(true).WithLogger(nil)
-
-	if runtime.GOOS == "windows" {
-		opts = opts.WithTruncate(true)
-	}
 
 	store.db, err = badger.Open(opts)
 	if err != nil {
