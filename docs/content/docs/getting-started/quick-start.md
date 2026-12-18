@@ -13,7 +13,7 @@ toc: true
 Download the binary for your system from the [releases page](https://github.com/fernandezvara/certsfor/releases) and put it on your `PATH`. Package managers (Homebrew, Scoop, deb, rpm, apk) are described in the [installation guide](../installation/).
 {{< /tab >}}
 {{< tab "Docker" >}}
-The image is minimal (it has no shell) and `cfd` keeps its configuration and database in `~/.cfd`. This shell function runs the container as **your own user**, with `~/.cfd` and the current directory mounted, so the files it creates belong to you. Use it in place of the `cfd` command in the rest of this page:
+The image is minimal (it has no shell) and `cfd` keeps its configuration and database in `~/.cfd`. This shell function runs the container as your own user, with `~/.cfd` and the current directory mounted, so the files it creates belong to you. Use it in place of the `cfd` command in the rest of this page:
 
 ```bash
 # local directory for the configuration and the default database
@@ -68,7 +68,7 @@ Use the arrow keys to navigate: ↓ ↑ → ←
 CA Created. ID: '2f36810e-5ef3-4bc0-9d19-cdf1d944e38d'
 ```
 
-Not sure which key algorithm to pick? See [Key algorithms](../../concepts/key-algorithms/).
+For help choosing a key algorithm, see [Key algorithms](../../concepts/key-algorithms/).
 
 The ID printed at the end identifies this CA. Keep it: every operation on its certificates needs it.
 

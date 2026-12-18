@@ -60,9 +60,9 @@ func main() {
 
 The address can be `host`, `host:port` or a URL; the port defaults to 443 and the server name for SNI is taken from the host.
 
-### A bad certificate is data, not an error
+### Certificates that fail verification
 
-`NewFromURLContext` first makes a **verified** handshake. If only the verification fails (expired certificate, unknown issuer, host name mismatch, incomplete chain), it connects again without verification, returns the certificates, and reports the reason through `VerifyError()`. That is what a monitoring tool needs: you can still read the expiry date of a certificate that is already broken.
+`NewFromURLContext` first makes a verified handshake. If only the verification fails (expired certificate, unknown issuer, host name mismatch, incomplete chain), it connects again without verification, returns the certificates, and reports the reason through `VerifyError()`. This lets a monitoring tool read the expiry date of a certificate that is already broken.
 
 Errors are reserved for the cases where there is nothing to read: DNS failures, refused connections, timeouts, and servers that do not speak TLS (`certinfo.ErrNoTLSConnection`).
 

@@ -12,16 +12,16 @@ v0.3.0 modernizes `cfd` and its dependencies. It contains breaking changes.
 
 ### Badger database format
 
-`cfd` now uses Badger v4. Its on-disk format is **not compatible** with Badger v1, used up to v0.2.x, and there is **no migration tool**: a database directory created by an older version cannot be opened by v0.3.0.
+`cfd` now uses Badger v4. Its on-disk format is not compatible with Badger v1, used up to v0.2.x, and there is no migration tool. A database directory created by an older version cannot be opened by v0.3.0.
 
-Pick the option that fits you:
+There are three ways forward:
 
 - **Start a new database.** Point `db.connection` to a new directory (or move the old `$HOME/.cfd/db` away) and create the CAs and certificates again. For development environments this is usually what you want, since certificates are cheap to recreate (see [Quick example](../usage/example/)), and your templates make it a few commands.
 - **Keep the old data.** Keep running a v0.2.x binary against the old directory for as long as you need it.
-- **Firestore users are not affected,** the stored data is the same.
+- Firestore users are not affected. The stored data is the same.
 
 {{< hint warning >}}
-Back up the old database directory before the first run of v0.3.0 with the same `db.connection`. Badger fails to open it, but a copy is cheap insurance.
+Back up the old database directory before pointing v0.3.0 at it. What Badger v4 does when it opens a v1 directory has not been tested.
 {{< /hint >}}
 
 ### ECDSA P-224 removed
@@ -42,7 +42,7 @@ When reading from a server (`--url`), a certificate that does not verify is now 
 
 The image is now based on `distroless/static`:
 
-- It has **no shell and no `bash`**: run `cfd` directly, `docker run … ghcr.io/fernandezvara/cfd:latest create ca`.
+- It has no shell and no `bash`. Run `cfd` directly: `docker run … ghcr.io/fernandezvara/cfd:latest create ca`.
 - It runs as the non-root user `nonroot` (UID 65532), and the default home directory is `/home/nonroot` (it was `/home/cfd`). That directory is only accessible by that user: to run the container as your own user, set `HOME` to another path and mount your data there, as the quick start shows.
 - The image no longer sets `CFD_CONFIG`, so the configuration file is wherever `$HOME/.cfd/config.yaml` points. The other `CFD_*` variables are unchanged.
 

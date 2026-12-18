@@ -53,5 +53,5 @@ tls:
 | `tls.require_client_certificate` | `CFD_TLS_CLIENT_CERT` | *(boolean)* API only. Require clients to present a certificate (mutual TLS). | `false` |
 
 {{< hint tip >}}
-Environment variables take precedence over the file, which makes them the natural way to configure the [container image](../getting-started/installation/#container-image).
+Environment variables override the file, so use them to configure the [container image](../getting-started/installation/#container-image).
 {{< /hint >}}

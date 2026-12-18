@@ -28,7 +28,7 @@ Stop the service before a backup or a restore: Badger *locks its data files*, so
 {{< /hint >}}
 
 {{< hint warning >}}
-Since v0.3.0 `cfd` uses Badger v4, whose on-disk format is **not compatible** with the databases created by earlier versions (Badger v1). An existing database directory cannot be opened by the new version. See [Upgrading](../../upgrading/#badger-database-format).
+Since v0.3.0 `cfd` uses Badger v4, whose on-disk format is not compatible with the databases created by earlier versions (Badger v1). An existing database directory cannot be opened by the new version. See [Upgrading](../../upgrading/#badger-database-format).
 {{< /hint >}}
 
 ### Configuration

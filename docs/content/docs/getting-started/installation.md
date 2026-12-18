@@ -43,7 +43,7 @@ Packages for Red Hat, Debian and Alpine (and other distributions using these pac
 docker pull ghcr.io/fernandezvara/cfd:latest
 ```
 
-The image is built on `distroless/static`: it contains just the `cfd` binary and the CA certificates, **it has no shell**, and it runs as the non-root user `nonroot` (UID 65532). Mount a volume on the `.cfd` directory of its home to keep the configuration and the database: `/home/nonroot/.cfd` by default, or wherever `HOME` points. The [quick start](../quick-start/) has a ready-to-use command that runs the container as your own user.
+The image is built on `distroless/static`: it contains just the `cfd` binary and the CA certificates. It has no shell, and it runs as the non-root user `nonroot` (UID 65532). Mount a volume on the `.cfd` directory of its home to keep the configuration and the database: `/home/nonroot/.cfd` by default, or wherever `HOME` points. The [quick start](../quick-start/) has a ready-to-use command that runs the container as your own user.
 
 {{< hint warning >}}
 Older images (up to v0.2.x) were based on Alpine, ran as the user `cfd` and had `bash`. If you used `--entrypoint /bin/bash`, `/home/cfd/.cfd` or `bash` scripts, change them: commands are run directly (`docker run … cfd:latest create ca`) and the default home is now `/home/nonroot`.

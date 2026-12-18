@@ -115,7 +115,7 @@ Example: `cfd get cert --ca-id <uuid> --cn <common-name> -c stdout`
 
 ## info certificate / info cert
 
-Shows (friendly) information about a certificate. The certificate can come from a file, from the database (by common name) or from a **live TLS server**.
+Shows (friendly) information about a certificate. The certificate can come from a file, from the database (by common name) or from a live TLS server.
 
 **Usage:** `cfd info certificate [flags]`
 

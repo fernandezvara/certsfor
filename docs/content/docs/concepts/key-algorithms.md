@@ -25,13 +25,13 @@ On a certificate request, set `key` to the short code you need.
 
 ## How to choose
 
-- **When in doubt, use `ecdsa:256` or `rsa:4096`.** ECDSA P-256 gives strong security with small, fast keys and is accepted by every current browser, operating system and TLS library. RSA is the safe choice for old software and devices.
-- **Check your consumers.** Some old appliances, Java versions or embedded devices only understand RSA. If a client fails the handshake with an ECDSA certificate, switch that certificate to RSA.
-- **Do not mix up the CA with the leaf.** The CA key is long lived and signs everything else, so it deserves the stronger choice (`rsa:4096`, `ecdsa:384`); the certificates it signs can use whatever their consumers support.
+- **When in doubt, use `ecdsa:256` or `rsa:4096`.** ECDSA P-256 gives strong security with small, fast keys and is supported by current browsers and TLS libraries. RSA is the safe choice for old software and devices.
+- **Check your consumers.** Some old appliances and embedded devices only understand RSA. If a client fails the handshake with an ECDSA certificate, switch that certificate to RSA.
+- **Pick the CA key separately.** The CA key is long lived and signs everything else, so it deserves the stronger choice (`rsa:4096`, `ecdsa:384`); the certificates it signs can use whatever their consumers support.
 
 ## Why some algorithms are not offered
 
-Not offering an algorithm is a decision, not an omission. These are the ones removed or never offered, and the reasons.
+These are the algorithms that were removed or never offered, and why.
 
 ### RSA 1024 and smaller
 
@@ -41,8 +41,8 @@ A 1024-bit RSA key provides about 80 bits of security, which is considered withi
 
 `ecdsa:224` used to be offered. It was removed in v0.3.0 for these reasons:
 
-- **It does not work with TLS in practice.** Go's `crypto/tls` does not use P-224 certificates: a server presenting a P-224 certificate fails the handshake with `tls: handshake failure` (we tested it). The signature schemes of TLS 1.3 ([RFC 8446](https://www.rfc-editor.org/rfc/rfc8446#section-4.2.3)) only define ECDSA with P-256, P-384 and P-521, and the CA/Browser Forum Baseline Requirements allow only those three curves. A certificate whose whole purpose is to be used in TLS, but that common clients refuse, is a trap: it fails late, at connection time, not when you create it.
-- **It buys nothing.** P-224 offers about 112 bits of security, the same as RSA 2048, with no advantage in compatibility. P-256 has equally small keys and a higher security level (about 128 bits).
+- **It does not work with TLS in practice.** Go's `crypto/tls` does not use P-224 certificates: a server presenting a P-224 certificate fails the handshake with `tls: handshake failure` (we tested it). The signature schemes of TLS 1.3 ([RFC 8446](https://www.rfc-editor.org/rfc/rfc8446#section-4.2.3)) only define ECDSA with P-256, P-384 and P-521, and the CA/Browser Forum Baseline Requirements allow only those three curves. A P-224 certificate is created without any complaint and fails later, when a client connects.
+- **It has no advantage over P-256.** P-224 offers about 112 bits of security, the same as RSA 2048. P-256 has equally small keys and about 128 bits.
 
 If you had a certificate or a CA created with `ecdsa:224`, see [Upgrading](../../upgrading/).
 
