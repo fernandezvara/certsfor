@@ -53,7 +53,6 @@ docker run -v $HOME/.cfd:/home/cfd/.cfd --entrypoint /bin/bash -it ghcr.io/ferna
 Use the arrow keys to navigate: ↓ ↑ → ← 
 ? Key Algorithm: 
 ↑   RSA (4096 bytes)
-    ECDSA (EC-224)
     ECDSA (EC-256)
     ECDSA (EC-384)
   ▸ ECDSA (EC-521)

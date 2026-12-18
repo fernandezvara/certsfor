@@ -109,8 +109,6 @@ func apiToCryptoKey(request client.APICertificateRequest) (key crypto.PrivateKey
 		key, err = rsa.GenerateKey(rand.Reader, 3072)
 	case client.RSA4096:
 		key, err = rsa.GenerateKey(rand.Reader, 4096)
-	case client.ECDSA224:
-		key, err = ecdsa.GenerateKey(elliptic.P224(), rand.Reader)
 	case client.ECDSA256:
 		key, err = ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	case client.ECDSA384:
@@ -134,7 +132,7 @@ func valid(request client.APICertificateRequest) (valid bool) {
 	}
 
 	var ocurrences int
-	for _, k := range []string{client.RSA2048, client.RSA3072, client.RSA4096, client.ECDSA224, client.ECDSA256, client.ECDSA384, client.ECDSA521} {
+	for _, k := range []string{client.RSA2048, client.RSA3072, client.RSA4096, client.ECDSA256, client.ECDSA384, client.ECDSA521} {
 		if k == request.Key {
 			ocurrences++
 		}
@@ -239,7 +237,11 @@ func (c *CA) CreateCertificateFromAPI(request client.APICertificateRequest) ([]b
 		return []byte{}, []byte{}, err
 	}
 
-	cert.KeyUsage = x509.KeyUsageKeyEncipherment | x509.KeyUsageDigitalSignature
+	// KeyEncipherment only applies to RSA keys; ECDSA keys are used for signatures only
+	cert.KeyUsage = x509.KeyUsageDigitalSignature
+	if _, isRSA := key.(*rsa.PrivateKey); isRSA {
+		cert.KeyUsage |= x509.KeyUsageKeyEncipherment
+	}
 
 	if request.Client {
 		cert.ExtKeyUsage = append(cert.ExtKeyUsage, x509.ExtKeyUsageClientAuth)

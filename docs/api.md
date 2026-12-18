@@ -19,7 +19,6 @@ The following table enumerates which combinations are supported:
 | rsa:2048   | RSA       |
 | rsa:3072   | RSA       |
 | rsa:4096   | RSA       |
-| ecdsa:224  | ECDSA     |
 | ecdsa:256  | ECDSA     |
 | ecdsa:384  | ECDSA     |
 | ecdsa:521  | ECDSA     |

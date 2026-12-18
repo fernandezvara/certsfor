@@ -1,13 +1,17 @@
 package manager
 
 import (
+	"crypto/x509"
+	"encoding/pem"
 	"net"
 	"net/url"
+	"strings"
 	"testing"
 
 	"github.com/fernandezvara/certsfor/pkg/client"
 	"github.com/fernandezvara/rest"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestNewCA(t *testing.T) {
@@ -77,7 +81,7 @@ func TestDifferentKeyTypes(t *testing.T) {
 		err     error
 	)
 
-	for _, typ := range []string{client.RSA2048, client.RSA3072, client.RSA4096, client.ECDSA224, client.ECDSA256, client.ECDSA384, client.ECDSA521} {
+	for _, typ := range []string{client.RSA2048, client.RSA3072, client.RSA4096, client.ECDSA256, client.ECDSA384, client.ECDSA521} {
 
 		request.DN.CN = "Test"
 		request.ExpirationDays = 90
@@ -88,7 +92,28 @@ func TestDifferentKeyTypes(t *testing.T) {
 		assert.Greater(t, len(certFile), 0)
 		assert.Greater(t, len(keyFile), 0)
 
+		// leaf certificate key usage depends on the key type
+		ca, err := FromBytes(certFile, keyFile)
+		require.NoError(t, err)
+		leafPEM, _, err := ca.CreateCertificateFromAPI(request)
+		require.NoError(t, err)
+		block, _ := pem.Decode(leafPEM)
+		require.NotNil(t, block)
+		parsed, err := x509.ParseCertificate(block.Bytes)
+		require.NoError(t, err)
+		assert.NotZero(t, parsed.KeyUsage&x509.KeyUsageDigitalSignature)
+		if strings.HasPrefix(typ, "rsa") {
+			assert.NotZero(t, parsed.KeyUsage&x509.KeyUsageKeyEncipherment, typ)
+		} else {
+			assert.Zero(t, parsed.KeyUsage&x509.KeyUsageKeyEncipherment, typ)
+		}
+
 	}
+
+	// P-224 is no longer supported
+	request.Key = "ecdsa:224"
+	_, err = apiToCryptoKey(request)
+	assert.ErrorIs(t, err, ErrKeyInvalid)
 
 	request.DN.CN = "Test"
 	request.DN.ST = "street"
