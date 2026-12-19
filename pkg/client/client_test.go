@@ -2,7 +2,6 @@ package client_test
 
 import (
 	"fmt"
-	"io/ioutil"
 	"net/http"
 	"os"
 	"testing"
@@ -77,27 +76,27 @@ func testHTTPSClientAPI(t *testing.T) {
 	)
 
 	// create a temporal directory to store certificates for the client
-	certificatesDir, err = ioutil.TempDir("", "certs")
+	certificatesDir, err = os.MkdirTemp("", "certs")
 	assert.Nil(t, err)
 
 	certFile = fmt.Sprintf("%s/%s", certificatesDir, "api-cert.crt")
-	err = ioutil.WriteFile(certFile, certCertificateBytes, 0660)
+	err = os.WriteFile(certFile, certCertificateBytes, 0660)
 	assert.Nil(t, err)
 
 	keyFile = fmt.Sprintf("%s/%s", certificatesDir, "api-key.crt")
-	err = ioutil.WriteFile(keyFile, certKeyBytes, 0660)
+	err = os.WriteFile(keyFile, certKeyBytes, 0660)
 	assert.Nil(t, err)
 
 	clientCertFile = fmt.Sprintf("%s/%s", certificatesDir, "client-cert.crt")
-	err = ioutil.WriteFile(clientCertFile, clientCertificateBytes, 0660)
+	err = os.WriteFile(clientCertFile, clientCertificateBytes, 0660)
 	assert.Nil(t, err)
 
 	clientKeyFile = fmt.Sprintf("%s/%s", certificatesDir, "client-key.crt")
-	err = ioutil.WriteFile(clientKeyFile, clientKeyBytes, 0660)
+	err = os.WriteFile(clientKeyFile, clientKeyBytes, 0660)
 	assert.Nil(t, err)
 
 	caCertFile = fmt.Sprintf("%s/%s", certificatesDir, "cacert.crt")
-	err = ioutil.WriteFile(caCertFile, caCertificateBytes, 0660)
+	err = os.WriteFile(caCertFile, caCertificateBytes, 0660)
 	assert.Nil(t, err)
 
 	// https api

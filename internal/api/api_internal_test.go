@@ -3,8 +3,8 @@ package api
 import (
 	"context"
 	"fmt"
-	"io/ioutil"
 	"net"
+	"os"
 	"testing"
 	"time"
 
@@ -34,11 +34,11 @@ func TestInternalFileCertificates(t *testing.T) {
 	// create a service to create certificates for the tests
 	//
 	// create temporal directory for the database
-	databaseDir, err = ioutil.TempDir("", "cfd")
+	databaseDir, err = os.MkdirTemp("", "cfd")
 	assert.Nil(t, err)
 
 	// create temporal directory for the database
-	certsDir, err = ioutil.TempDir("", "certs")
+	certsDir, err = os.MkdirTemp("", "certs")
 	assert.Nil(t, err)
 
 	caCertFile = fmt.Sprintf("%s/%s", certsDir, "ca-cert.crt")
@@ -64,7 +64,7 @@ func TestInternalFileCertificates(t *testing.T) {
 	assert.Nil(t, err)
 	assert.NotEmpty(t, caID)
 
-	err = ioutil.WriteFile(caCertFile, caCertBytes, 0666)
+	err = os.WriteFile(caCertFile, caCertBytes, 0666)
 	assert.Nil(t, err)
 
 	// create a certificate
@@ -80,10 +80,10 @@ func TestInternalFileCertificates(t *testing.T) {
 	_, certCertBytes, certKeyBytes, err = srv.CertificateSet(ctx, caID, certRequest)
 	assert.Nil(t, err)
 
-	err = ioutil.WriteFile(certCertFile, certCertBytes, 0666)
+	err = os.WriteFile(certCertFile, certCertBytes, 0666)
 	assert.Nil(t, err)
 
-	err = ioutil.WriteFile(certKeyFile, certKeyBytes, 0666)
+	err = os.WriteFile(certKeyFile, certKeyBytes, 0666)
 	assert.Nil(t, err)
 
 	var (

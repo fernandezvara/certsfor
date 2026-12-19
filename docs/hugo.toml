@@ -1,0 +1,60 @@
+baseURL = "https://www.certsfor.dev/"
+languageCode = "en-us"
+title = "certsfor.dev"
+enableGitInfo = true
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.highlight]
+  noClasses = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[module]
+  [[module.imports]]
+    path = "github.com/fernandezvara/hugodoks"
+
+# Hugo does not merge outputs from a theme: the search index is ours to enable.
+[outputs]
+  home = ["html", "rss", "searchindex"]
+
+[params]
+  description = "Easy certificate management for development environments"
+
+  [params.footer]
+    copyright = "© 2026 [@fernandezvara](https://github.com/fernandezvara/) and contributors · [MIT License](https://github.com/fernandezvara/certsfor/blob/main/LICENSE)"
+
+  [params.social]
+    github = "fernandezvara/certsfor"
+
+  [params.docs]
+    editPage = true
+    lastMod = true
+    aiAssist = true
+    aiAssistIcon = "sparkle"
+    repoURL = "https://github.com/fernandezvara/certsfor"
+    repoBranch = "main"
+    repoContentDir = "docs/content"
+    navDefaultIcon = "dot-outline"
+
+  [params.brand]
+    icon = "certificate"
+
+  [params.style]
+    primary = "#6060e0"
+    primaryDark = "#8080ff"
+
+[menu]
+  [[menu.primary]]
+    name = "Docs"
+    pageRef = "/docs"
+    identifier = "docs"
+    weight = 10
+  [[menu.primary]]
+    name = "GitHub"
+    url = "https://github.com/fernandezvara/certsfor"
+    identifier = "github"
+    weight = 20

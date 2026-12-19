@@ -1,34 +1,31 @@
-# API
+---
+title: "API"
+description: "The cfd REST API: create CAs and certificates and retrieve them, with curl and Go examples."
+icon: "plugs-connected"
+weight: 100
+toc: true
+---
 
-`cdf` comes with a simple REST API to allow any others interact.
+`cfd` comes with a simple REST API so other programs can use it. Start it with [`cfd start api`](../../usage/commands/#start-api); from Go you can use the [`pkg/client`](../../go-packages/#client) package, which the examples below use.
 
-## Constants
+{{< hint warning >}}
+By default the API **does not have any security applied**. Configure the `tls` section of the [configuration file](../../configuration/) before exposing it.
+{{< /hint >}}
 
-### Certificate Types
+## Key types
 
-`cdf` supports the creation of certificates using ESCDA and RSA algorithms.
+Certificates are created with RSA or ECDSA keys. On a certificate request, set `key` to the short code of the algorithm you need:
 
-RSA (Rivest Shamir Adleman) asymmetric encryption algorithm. It was invented by Ron Rivest, Adi Shamir and Leonard Adleman in 1977. In this method two titanic-sized random prime numbers are multiplied to create another gigantic number. Multiplying both numbers is a simple task, but determining the original prime numbers is 'virtually' an impossible task, at least for now.
-
-ECDSA (elliptic curve digital signature algorithm), is the successor of the digital signature algorithm (DSA). ECDSA was born when two mathematicians named Neal Koblitz and Victor S. Miller proposed the use of elliptical curves in cryptography. ECDSA is an assymmetric encryption algorithm that0s contructed around elliptical curves and a function known as 'trapdoor function'. An elliptic curve represents the set of points that satify a mathematical equation (y² = x³ +ax +b).
-
-The following table enumerates which combinations are supported:
-
-| Short Code | Algorithm |
+| Short code | Algorithm |
 | ---------- | --------- |
-| rsa:2048   | RSA       |
-| rsa:3072   | RSA       |
-| rsa:4096   | RSA       |
-| ecdsa:224  | ECDSA     |
-| ecdsa:256  | ECDSA     |
-| ecdsa:384  | ECDSA     |
-| ecdsa:521  | ECDSA     |
+| `rsa:2048` | RSA |
+| `rsa:3072` | RSA |
+| `rsa:4096` | RSA |
+| `ecdsa:256` | ECDSA (P-256) |
+| `ecdsa:384` | ECDSA (P-384) |
+| `ecdsa:521` | ECDSA (P-521) |
 
->[!INFO]
->RSA 1024 is not allowed since is not considered secure and can be cracked (CVE-2017-7526).
-
->[!TIP]
->On Certificate request you must set `key` to the shortcode you need for the certificate.
+Other values are rejected with `400`. The reasoning behind this list, including why `rsa:1024` and `ecdsa:224` are not accepted, is in [Key algorithms](../../concepts/key-algorithms/).
 
 ## Create CA
 
@@ -36,9 +33,9 @@ The following table enumerates which combinations are supported:
 POST /v1/ca
 ```
 
-<!-- tabs:start -->
+{{< tabs >}}
 
-#### **Request**
+{{< tab "Request" >}}
 
 **Body**
 
@@ -64,7 +61,8 @@ POST /v1/ca
 }
 ```
 
-#### **Responses**
+{{< /tab >}}
+{{< tab "Responses" >}}
 
 | Code | Description |
 | ---- | ----------- |
@@ -80,7 +78,7 @@ POST /v1/ca
     "certificate": "BASE64 string",
     "request": {
         "dn": {
-            "cn": "mycert",
+            "cn": "myca",
             "c": "ES",
             "l": "MyLocality",
             "o": "MyOrganization",
@@ -101,10 +99,11 @@ POST /v1/ca
 }
 ```
 
-#### **Curl**
+{{< /tab >}}
+{{< tab "Curl" >}}
 
 ```bash
->>curl -X POST -d '{ 
+curl -X POST -d '{
     "dn": {
         "cn": "myca",
         "c": "ES",
@@ -129,7 +128,8 @@ POST /v1/ca
 "key":"rsa:4096","exp":90,"client":false},"ca_id":"a600097f-d860-4f53-9269-28f1b8bd15b8"}
 ```
 
-#### **Go**
+{{< /tab >}}
+{{< tab "Go" >}}
 
 ```go
 package main
@@ -177,7 +177,8 @@ func main() {
 }
 ```
 
-<!-- tabs:end -->
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Create/Update Certificate
 
@@ -185,16 +186,17 @@ func main() {
 PUT /v1/ca/:caid:/certificates/:common-name:
 ```
 
->[!ATTENTION]
->Updating a certificate does not renew it, **it makes a new pair combination from scratch**. Be sure to don't overwrite certificates. Common Name is used as ID.
->
->Renewal is done retriving the certificate simplifying the workflow.
->
->**CA Certificate cannot be updated**, it will fail with Conflict HTTP error code. CA certificates are always stored as 'ca'.
+{{< hint warning >}}
+Updating a certificate does not renew it, **it makes a new key pair from scratch**. Be careful not to overwrite certificates by mistake: the common name is used as the ID.
 
-<!-- tabs:start -->
+Renewal is done by retrieving the certificate, which keeps the workflow simple.
 
-#### **Request**
+**The CA certificate cannot be updated**: the call fails with the HTTP error code Conflict (409). CA certificates are always stored as `ca`.
+{{< /hint >}}
+
+{{< tabs >}}
+
+{{< tab "Request" >}}
 
 **Body**
 
@@ -215,12 +217,13 @@ PUT /v1/ca/:caid:/certificates/:common-name:
         "192.168.1.2"
     ],
     "key": "ecdsa:521",
-    "exp": 30,
+    "exp": 90,
     "client": false
 }
 ```
 
-#### **Responses**
+{{< /tab >}}
+{{< tab "Responses" >}}
 
 | Code | Description |
 | ---- | ----------- |
@@ -256,10 +259,11 @@ PUT /v1/ca/:caid:/certificates/:common-name:
 }
 ```
 
-#### **Curl**
+{{< /tab >}}
+{{< tab "Curl" >}}
 
 ```bash
->>curl -X PUT -d '{ 
+curl -X PUT -d '{
     "dn": {
         "cn": "service1",
         "c": "ES",
@@ -274,7 +278,7 @@ PUT /v1/ca/:caid:/certificates/:common-name:
         "service1.example.com",
         "192.168.1.2"
     ],
-    "key": "ecdsa:521"
+    "key": "ecdsa:521",
     "exp": 90,
     "client": false
 }' https://api.certsfor.dev:8443/v1/ca/a600097f-d860-4f53-9269-28f1b8bd15b8/certificates/service1
@@ -284,7 +288,8 @@ PUT /v1/ca/:caid:/certificates/:common-name:
 "key":"ecdsa:521","exp":90,"client":false}}
 ```
 
-#### **Go**
+{{< /tab >}}
+{{< tab "Go" >}}
 
 ```go
 package main
@@ -328,11 +333,12 @@ func main() {
 	}
 
 	fmt.Println(string(cert.Certificate))
-    
+
 }
 ```
 
-<!-- tabs:end -->
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Get Certificate
 
@@ -340,15 +346,15 @@ func main() {
 GET /v1/ca/:caid:/certificates/:common-name:?renew=XX
 ```
 
->[!NOTE]
->Renewal is done automatically on retrieving to simplify the workflow. If not specified it will be renewed if the time to expire is (20% or less than certificate lifetime).
+{{< hint note >}}
+Renewal is done automatically when retrieving, to keep the workflow simple. If `renew` is not specified, the certificate is renewed when 20% or less of its lifetime remains.
 
->[!NOTE]
->To retrieve the CA certificate use *ca* as common name when calling the API
+To retrieve the CA certificate use `ca` as the common name.
+{{< /hint >}}
 
-<!-- tabs:start -->
+{{< tabs >}}
 
-#### **Request**
+{{< tab "Request" >}}
 
 **Parameters**
 
@@ -357,7 +363,8 @@ GET /v1/ca/:caid:/certificates/:common-name:?renew=XX
 | renew  | *(optional)* Percent of time used to calculate if the certificate needs to be renewed. If the threshold is met, the certificate will be auto-renewed and returned on the response. **(default: 20)** |
 
 
-#### **Responses**
+{{< /tab >}}
+{{< tab "Responses" >}}
 
 | Code | Description |
 | ---- | ----------- |
@@ -392,12 +399,13 @@ GET /v1/ca/:caid:/certificates/:common-name:?renew=XX
 }
 ```
 
-#### **Curl**
+{{< /tab >}}
+{{< tab "Curl" >}}
 
 ##### Basic Usage
 
 ```bash
->>curl https://api.certsfor.dev:8443/v1/ca/a600097f-d860-4f53-9269-28f1b8bd15b8/certificates/service1
+curl https://api.certsfor.dev:8443/v1/ca/a600097f-d860-4f53-9269-28f1b8bd15b8/certificates/service1
 {"key":"BASE64","certificate":"BASE64","ca_certificate":"BASE64",
 "request":{"dn":{"cn":"service1","c":"ES","l":"MyLocality","o":"MyOrganization","ou":"MyOU",
 "p":"MyProvince","pc":"00000","st":"MyStreet"},"san":["service1.example.com","192.168.1.2"],
@@ -408,16 +416,17 @@ GET /v1/ca/:caid:/certificates/:common-name:?renew=XX
 
 ```bash
 # certificate
-curl -X GET https://api.certsfor.dev:8443/v1/ca/a600097f-d860-4f53-9269-28f1b8bd15b8/certificates/service1 
-| jq '.certificate' -r | base64 -d > cert.crt
+curl -X GET https://api.certsfor.dev:8443/v1/ca/a600097f-d860-4f53-9269-28f1b8bd15b8/certificates/service1 \
+  | jq '.certificate' -r | base64 -d > cert.crt
 
 
 # key
-curl -X GET https://api.certsfor.dev:8443/v1/ca/a600097f-d860-4f53-9269-28f1b8bd15b8/certificates/service1 
-| jq '.key' -r | base64 -d > key.crt
+curl -X GET https://api.certsfor.dev:8443/v1/ca/a600097f-d860-4f53-9269-28f1b8bd15b8/certificates/service1 \
+  | jq '.key' -r | base64 -d > key.crt
 ```
 
-#### **Go**
+{{< /tab >}}
+{{< tab "Go" >}}
 
 ```go
 package main
@@ -449,7 +458,8 @@ func main() {
 }
 ```
 
-<!-- tabs:end -->
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Status
 
@@ -457,15 +467,16 @@ func main() {
 GET /status
 ```
 
-<!-- tabs:start -->
+{{< tabs >}}
 
-#### **Request**
+{{< tab "Request" >}}
 
 **Parameters**
 
 There are not parameters for this endpoint.
 
-#### **Responses**
+{{< /tab >}}
+{{< tab "Responses" >}}
 
 | Code | Description |
 | ---- | ----------- |
@@ -480,16 +491,18 @@ There are not parameters for this endpoint.
 }
 ```
 
-#### **Curl**
+{{< /tab >}}
+{{< tab "Curl" >}}
 
 ##### Basic Usage
 
 ```bash
->>curl https://api.certsfor.dev:8443/status
+curl https://api.certsfor.dev:8443/status
 {"version":"0.1"}
 ```
 
-#### **Go**
+{{< /tab >}}
+{{< tab "Go" >}}
 
 ```go
 package main
@@ -517,5 +530,5 @@ func main() {
 }
 ```
 
-<!-- tabs:end -->
-
+{{< /tab >}}
+{{< /tabs >}}

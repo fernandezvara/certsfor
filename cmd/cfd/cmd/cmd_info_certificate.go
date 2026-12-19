@@ -27,8 +27,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/fernandezvara/certsfor/internal/certinfo"
 	"github.com/fernandezvara/certsfor/internal/service"
+	"github.com/fernandezvara/certsfor/pkg/certinfo"
 	"github.com/fernandezvara/certsfor/pkg/client"
 	"github.com/spf13/cobra"
 )
@@ -113,6 +113,6 @@ func infoCertificateFunc(cmd *cobra.Command, args []string) {
 
 	}
 
-	certInfo.Show(global.bool1, global.bool2)
+	showCertInfo(certInfo, global.bool1, global.bool2)
 
 }

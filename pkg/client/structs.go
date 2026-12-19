@@ -53,7 +53,6 @@ const (
 	RSA2048  = "rsa:2048"
 	RSA3072  = "rsa:3072"
 	RSA4096  = "rsa:4096"
-	ECDSA224 = "ecdsa:224"
 	ECDSA256 = "ecdsa:256"
 	ECDSA384 = "ecdsa:384"
 	ECDSA521 = "ecdsa:521"

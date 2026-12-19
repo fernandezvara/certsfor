@@ -20,7 +20,16 @@ jobs:
         name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: 1.27.3
+          go-version: 1.27.x
+          check-latest: true
+
+      -
+        name: Vet
+        run: go vet ./...
+
+      -
+        name: Vulnerability check
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
       - 
         name: Test
@@ -48,6 +57,7 @@ jobs:
       
       -
         name: Docker Login
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -64,7 +74,8 @@ jobs:
         name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: 1.27.3
+          go-version: 1.27.x
+          check-latest: true
 
       -
         name: Run goreleaser - release
@@ -77,14 +88,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}
 
       -
-        name: Run goreleaser - snapshot
+        name: Run goreleaser - snapshot (build only, nothing is published)
         if: success() && !startsWith(github.ref, 'refs/tags/v')
         uses: goreleaser/goreleaser-action@v6
         with:
           version: "~> v2"
-          args: release --clean --snapshot
+          args: release --clean --snapshot --skip=publish
         env:
-          GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}  
+          GITHUB_TOKEN: ${{ github.token }}
 
   cleanup:
     needs: goreleaser

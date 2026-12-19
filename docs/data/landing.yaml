@@ -1,0 +1,74 @@
+# Landing sections rendered on the home page by hugodoks, ordered by weight.
+
+sections:
+
+  hero:
+    enable: true
+    weight: 10
+    template: hero
+
+    badge: "cfd · certificate management for development environments"
+    title: "certsfor.dev"
+    subtitle: Create and manage **your own certificate authorities** and the certificates they sign, from one binary, on **Linux, Windows and macOS**. Start with zero configuration.
+
+    cta:
+      - text: "Quick start"
+        icon: rocket-launch
+        url: "docs/getting-started/quick-start/"
+      - text: "Installation"
+        icon: download-simple
+        url: "docs/getting-started/installation/"
+        style: secondary
+        outline: true
+      - text: "GitHub"
+        icon: code
+        url: "https://github.com/fernandezvara/certsfor"
+        style: contrast
+        outline: true
+
+    info: "**Open source**, MIT licensed. Made by [Antonio Fernández](https://github.com/fernandezvara). I hope you find it useful."
+
+  features:
+    enable: true
+    weight: 20
+    template: features
+
+    title: What you get
+    subtitle: Automate certificates for every environment, without manual steps or magical flags.
+
+    items:
+      - title: Zero configuration
+        icon: lightning
+        description: "Sane defaults: the database lives in `$HOME/.cfd` and the first CA is a single `cfd create ca` away."
+
+      - title: Multiple CAs
+        icon: tree-structure
+        description: "Manage as many certificate authorities as you need, one per environment, identified by an ID."
+
+      - title: Automation friendly
+        icon: terminal
+        description: "Answer the prompts once, keep them in a YAML template and recreate a whole environment from scratch in any pipeline."
+
+      - title: Many output formats
+        icon: files
+        description: "PEM certificates, keys, bundles (NGINX style) and PKCS#12 files, written to disk or echoed to the console."
+
+      - title: Local or distributed
+        icon: cloud
+        description: "Run it as a CLI on your workstation, or start the REST API for a team. Badger for one server, Firestore for high availability."
+
+      - title: Certificate inspection
+        icon: magnifying-glass
+        description: "Read a certificate from a file, the database or a live TLS server: expiry, SANs, issuer, fingerprint and verification result."
+
+      - title: Modern defaults
+        icon: shield-check
+        description: "RSA 2048 to 4096 and ECDSA P-256, P-384 and P-521. Weak or unsupported algorithms are not offered."
+
+      - title: Go packages
+        icon: package
+        description: "`pkg/client` talks to the API and `pkg/certinfo` reads certificates from any Go program."
+
+      - title: Single static binary
+        icon: cube
+        description: "Linux, Windows, macOS and FreeBSD builds, Homebrew, Scoop, deb/rpm/apk packages and a minimal non-root container image."

@@ -24,7 +24,7 @@ package cmd
 
 import (
 	"context"
-	"io/ioutil"
+	"os"
 
 	"github.com/fernandezvara/certsfor/internal/service"
 	"github.com/fernandezvara/certsfor/pkg/client"
@@ -80,7 +80,7 @@ func createCertificateFunc(cmd *cobra.Command, args []string) {
 
 	// fill from YAML
 	if global.filename != "" {
-		bytesInput, err = ioutil.ReadFile(global.filename)
+		bytesInput, err = os.ReadFile(global.filename)
 		er(err)
 
 		err = yaml.Unmarshal(bytesInput, &request)

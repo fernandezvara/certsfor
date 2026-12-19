@@ -27,7 +27,6 @@ import (
 	"crypto/x509"
 	"encoding/pem"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"strconv"
 
@@ -88,7 +87,6 @@ func interactiveCertificate(request *client.APICertificateRequest, isCertificate
 		"RSA (2048 bytes)",
 		"RSA (3072 bytes)",
 		"RSA (4096 bytes)",
-		"ECDSA (EC-224)",
 		"ECDSA (EC-256)",
 		"ECDSA (EC-384)",
 		"ECDSA (EC-521)",
@@ -97,7 +95,6 @@ func interactiveCertificate(request *client.APICertificateRequest, isCertificate
 		client.RSA2048,
 		client.RSA3072,
 		client.RSA4096,
-		client.ECDSA224,
 		client.ECDSA256,
 		client.ECDSA384,
 		client.ECDSA521,
@@ -176,7 +173,7 @@ func saveOrShowFile(file string, contents []byte, perm os.FileMode) {
 	case "":
 		// do nothing
 	default:
-		er(ioutil.WriteFile(file, contents, perm))
+		er(os.WriteFile(file, contents, perm))
 	}
 
 }

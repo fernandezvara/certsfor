@@ -2,7 +2,7 @@ package tests
 
 import (
 	"context"
-	"io/ioutil"
+	"os"
 	"testing"
 
 	_ "github.com/fernandezvara/certsfor/db/badger" // store driver
@@ -36,7 +36,7 @@ func TestAPIWithService(t *testing.T) {
 	)
 
 	// create temporal directory for the database
-	databaseDir, err = ioutil.TempDir("", "cfd")
+	databaseDir, err = os.MkdirTemp("", "cfd")
 	assert.Nil(t, err)
 
 	sto, err = store.Open(context.Background(), "badger", databaseDir)
@@ -61,7 +61,7 @@ func TestCleanup(t *testing.T) {
 	)
 
 	// create temporal directory for the database
-	databaseDir, err = ioutil.TempDir("", "cfd")
+	databaseDir, err = os.MkdirTemp("", "cfd")
 	assert.Nil(t, err)
 
 	assert.DirExists(t, databaseDir)

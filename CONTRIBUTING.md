@@ -18,7 +18,7 @@ First you will need to setup your GitHub account and create a fork:
 Ensure test pass correctly before create the pull request.
 
 ```shell
-> go test ./... -cover -count=1
+> make test
 ```
 
 ## Building
@@ -29,6 +29,17 @@ Final artifacts are building by using Github Actions. If you want to compile the
 > cd cmd/cfd
 > go build
 ```
+
+## Documentation
+
+The documentation lives in `docs/` and is a [Hugo](https://gohugo.io/) site using the [hugodoks](https://github.com/fernandezvara/hugodoks) theme (a Hugo module, fetched on the first build). You need Hugo extended and Go installed.
+
+```shell
+> make docs         # live reload at http://localhost:1313
+> make docs-build   # build into docs/public
+```
+
+Pages are Markdown files under `docs/content/docs/`. Please update them when a change affects the behaviour of `cfd`. The site is published to GitHub Pages when a release tag is pushed.
 
 ## Commit texts
 

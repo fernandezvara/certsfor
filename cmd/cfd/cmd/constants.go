@@ -26,8 +26,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-
-	"github.com/mitchellh/go-homedir"
 )
 
 // Version variable to be updated at build time
@@ -59,7 +57,7 @@ type globalConfig struct {
 func init() {
 
 	var err error
-	global.home, err = homedir.Dir()
+	global.home, err = os.UserHomeDir()
 	if err != nil {
 		fmt.Println(err)
 		os.Exit(1)
