@@ -18,7 +18,7 @@ First you will need to setup your GitHub account and create a fork:
 Ensure test pass correctly before create the pull request.
 
 ```shell
-> go vet ./... && go test ./... -cover -count=1
+> make test
 ```
 
 ## Building
