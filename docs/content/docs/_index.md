@@ -1,6 +1,6 @@
 ---
 title: "Documentation"
-description: "What certsfor (cfd) is, and where to find things."
+description: "What certsfor.dev (cfd) is, and where to find things."
 icon: "house"
 weight: 1
 toc: true

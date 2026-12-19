@@ -1,6 +1,6 @@
 baseURL = "https://www.certsfor.dev/"
 languageCode = "en-us"
-title = "certsfor"
+title = "certsfor.dev"
 enableGitInfo = true
 
 [markup.goldmark.renderer]

@@ -8,7 +8,7 @@ sections:
     template: hero
 
     badge: "cfd · certificate management for development environments"
-    title: "certsfor"
+    title: "certsfor.dev"
     subtitle: Create and manage **your own certificate authorities** and the certificates they sign, from one binary, on **Linux, Windows and macOS**. Start with zero configuration.
 
     cta:
